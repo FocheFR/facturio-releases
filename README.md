@@ -22,7 +22,7 @@ Facturio étant un logiciel indépendant distribué gratuitement sans certificat
 Chaque version est accompagnée d'un fichier `SHA256SUMS.txt`. Vous pouvez vérifier l'empreinte du fichier téléchargé dans PowerShell avant de le lancer :
 
 ```powershell
-Get-FileHash .\Facturio-Setup-1.2.0.exe -Algorithm SHA256
+Get-FileHash .\Facturio-Setup-1.4.4.exe -Algorithm SHA256
 ```
 
 L'empreinte affichée doit correspondre exactement à celle indiquée dans `SHA256SUMS.txt`.

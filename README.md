@@ -6,7 +6,7 @@ Application de bureau Windows pour piloter son budget, ses charges fixes, ses cr
 
 - **Tableau de bord & Budgets** : suivi du reste à vivre, taux d'effort, livrets d'épargne, plafonds mensuels par catégorie, camembert des dépenses courantes et solde prévisionnel (incluant les opérations CB à venir ou le solde disponible banque).
 - **Synchronisation bancaire (DSP2 / Enable Banking)** : synchronisation automatique au démarrage, historique jusqu'à 6 mois, association manuelle multi-mois avec mémorisation des marchands, choix de portée au changement de catégorie (transaction seule ou tout le marchand), libellés et notes chiffrées synchronisés partout, et nettoyage partiel de l'historique par date.
-- **Revenus avancés & Prévisionnel (6 à 12 mois)** : catégories de revenus personnalisables, archivage / date de fin pour un ancien emploi (conservé dans l'historique et les bilans sans fausser les revenus actifs), revenus récurrents à montant variable détectés sur le libellé bancaire d'origine, et option de décalage fin de mois (salaires reçus du 25 au 31 comptabilisés sur le mois suivant).
+- **Revenus avancés & Prévisionnel (6 à 12 mois)** : catégories de revenus personnalisables, dates de début et de fin / archivage pour un contrat ou un ancien emploi (conservé dans l'historique et les bilans sans fausser les mois antérieurs ni les revenus actifs), revenus récurrents à montant variable détectés sur le libellé bancaire d'origine, et option de décalage fin de mois (salaires reçus du 25 au 31 comptabilisés sur le mois suivant).
 - **Calendrier, Charges & Crédits** : suivi des échéances mensuelles, date de début personnalisable, masquage d'une occurrence unique sans supprimer l'abonnement, et module Crédits & Échéancier complet (capital restant dû, date de fin, taux d'endettement, et liaison d'une mensualité d'assurance emprunteur séparée).
 - **Patrimoine & Coffre-fort PDF** : vue consolidée des comptes, livrets, placements et crédits avec historique rétroactif (saisie manuelle ou reconstitution depuis l'historique bancaire), et archivage chiffré de vos factures PDF liées aux paiements.
 - **Bilans PDF & Envoi automatique par e-mail** : export PDF mensuel et bilan annuel complet sur 12 mois, avec envoi automatique par e-mail chaque fin de mois (et bilan annuel joint dans le même e-mail en décembre) via votre serveur SMTP chiffré TLS 1.2+ (préréglages Gmail, Outlook, Orange, Free, Yahoo).
@@ -17,10 +17,10 @@ Application de bureau Windows pour piloter son budget, ses charges fixes, ses cr
 **Prérequis** : Windows 10 ou Windows 11 (64 bits).
 
 1. Rendez-vous sur la page de [la dernière version disponible](https://github.com/FocheFR/facturio-releases/releases/latest).
-2. Dans la section **Assets**, téléchargez le fichier `Facturio-Setup-1.8.2.exe` (ou la version la plus récente).
+2. Dans la section **Assets**, téléchargez le fichier `Facturio-Setup-1.8.3.exe` (ou la version la plus récente).
 3. Double-cliquez sur l'installeur et suivez l'assistant (*Suivant → Installer*).
-   - Aucun droit administrateur n'est requis : Facturio s'installe dans votre session utilisateur (`%LocalAppData%\Facturio`).
-   - Des raccourcis sont créés sur le Bureau et dans le Menu Démarrer.
+  - Aucun droit administrateur n'est requis : Facturio s'installe dans votre session utilisateur (`%LocalAppData%\Facturio`).
+  - Des raccourcis sont créés sur le Bureau et dans le Menu Démarrer.
 
 ### Avertissement Windows SmartScreen au premier lancement
 
@@ -34,7 +34,7 @@ Facturio étant un logiciel indépendant distribué gratuitement sans certificat
 Chaque version est accompagnée d'un fichier `SHA256SUMS.txt` et de sa signature cryptographique hors-ligne `SHA256SUMS.txt.sig` (Ed25519). Vous pouvez vérifier l'empreinte du fichier téléchargé dans PowerShell avant de le lancer :
 
 ```powershell
-Get-FileHash .\Facturio-Setup-1.8.2.exe -Algorithm SHA256
+Get-FileHash .\Facturio-Setup-1.8.3.exe -Algorithm SHA256
 ```
 
 L'empreinte affichée doit correspondre exactement à celle indiquée dans `SHA256SUMS.txt`.
@@ -42,7 +42,7 @@ L'empreinte affichée doit correspondre exactement à celle indiquée dans `SHA2
 Clé publique Ed25519 officielle de signature des releases :
 
 ```text
-c5b024b0359d4ec790b6900489acee2f6db2598419b39b844e47260143758c34
+1934466d9733709930703634a57a689c9558841a5993c3e11f8abce439990547
 ```
 
 ## Mises à jour
@@ -50,7 +50,7 @@ c5b024b0359d4ec790b6900489acee2f6db2598419b39b844e47260143758c34
 Facturio vérifie automatiquement la disponibilité de nouvelles versions dans l'onglet **Mises à jour** de l'application :
 
 - Si une mise à jour est disponible, cliquez sur **Télécharger et installer la mise à jour** pour lancer l'installation automatique (un lien de téléchargement manuel reste également disponible si besoin).
-- À partir de la v1.8.2, l'application vérifie automatiquement la **signature cryptographique Ed25519** (`SHA256SUMS.txt.sig`) ainsi que l'**empreinte SHA-256** de l'installeur dans un dossier privé verrouillé avant tout lancement.
+- À partir de la v1.8.3, l'application vérifie automatiquement la **signature cryptographique Ed25519** (`SHA256SUMS.txt.sig`) ainsi que l'**empreinte SHA-256** de l'installeur dans un dossier privé verrouillé avant tout lancement.
 - Vos données locales et votre base chiffrée ne sont jamais effacées lors d'une mise à jour.
 
 ## Confidentialité et données locales
